@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://7ifxdpk8y3lq"]
 
 [ext_resource type="Script" uid="uid://6o4p3kpe4yy2" path="res://mob.gd" id="1_1qmh0"]
-[ext_resource type="Texture2D" uid="uid://dun74wipekpfq" path="res://art/enemyFlyingAlt_1.png" id="1_b3mxk"]
-[ext_resource type="Texture2D" uid="uid://vusf51hepduk" path="res://art/enemyFlyingAlt_2.png" id="2_1qmh0"]
-[ext_resource type="Texture2D" uid="uid://d182mv7y80xqy" path="res://art/enemySwimming_1.png" id="3_gfurk"]
-[ext_resource type="Texture2D" uid="uid://dmgglhdyowipd" path="res://art/enemySwimming_2.png" id="4_ieysi"]
-[ext_resource type="Texture2D" uid="uid://dgwhuvn7qb4iy" path="res://art/enemyWalking_1.png" id="5_cixyi"]
-[ext_resource type="Texture2D" uid="uid://dyw702efe6meu" path="res://art/enemyWalking_2.png" id="6_7ulmv"]
+[ext_resource type="Texture2D" uid="uid://df3xa0dv77hq6" path="res://art/enemyFlyingAlt_1.png" id="1_b3mxk"]
+[ext_resource type="Texture2D" uid="uid://dxaf52wb2d3jr" path="res://art/enemyFlyingAlt_2.png" id="2_1qmh0"]
+[ext_resource type="Texture2D" uid="uid://btx0f86dgowk0" path="res://art/enemySwimming_1.png" id="3_gfurk"]
+[ext_resource type="Texture2D" uid="uid://dsk1ysclsqkqv" path="res://art/enemySwimming_2.png" id="4_ieysi"]
+[ext_resource type="Texture2D" uid="uid://bak283bddk6nq" path="res://art/enemyWalking_1.png" id="5_cixyi"]
+[ext_resource type="Texture2D" uid="uid://dybofurea8o7u" path="res://art/enemyWalking_2.png" id="6_7ulmv"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_pcqmr"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_jfba5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -44,24 +44,26 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gfurk"]
-radius = 37.0
-height = 110.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b3mxk"]
+radius = 62.0
+height = 152.0
 
-[node name="Mob" type="RigidBody2D" unique_id=1662973429]
+[node name="Mob" type="RigidBody2D" unique_id=2055307033]
 collision_mask = 0
 gravity_scale = 0.0
 script = ExtResource("1_1qmh0")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2106418604]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=402388159]
 scale = Vector2(0.75, 0.75)
-sprite_frames = SubResource("SpriteFrames_pcqmr")
+sprite_frames = SubResource("SpriteFrames_jfba5")
 animation = &"fly"
+frame_progress = 0.16340846
 speed_scale = 3.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=924039737]
-shape = SubResource("CapsuleShape2D_gfurk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1595894918]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_b3mxk")
 
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=185757]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1897121566]
 
-[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

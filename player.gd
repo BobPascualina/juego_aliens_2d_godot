@@ -37,19 +37,15 @@ func _process(delta: float) -> void:
 	elif velocity.y != 0:
 		$AnimatedSprite2D.animation = "up"
 		$AnimatedSprite2D.flip_v = velocity > 0
-
-
-
-func _on_body_entered(body: Node2D):
-	hide()
-	hit.emit()
-	
-	$CollisionShape2D.set_deferred("disabled", true)
+		
 
 func start(pos):
 	position = pos
 	show()
 	$CollisionShape2D.disabled = false
 
-func _on_hit():
-	pass
+func _on_body_entered(body: Node2D) -> void:
+	hide()
+	hit.emit()
+	
+	$CollisionShape2D.set_deferred("disabled", true)

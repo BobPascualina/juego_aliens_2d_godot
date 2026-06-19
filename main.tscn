@@ -1,31 +1,41 @@
 [gd_scene format=3 uid="uid://bnvnnp0gs7mrt"]
 
-[ext_resource type="Script" uid="uid://cl33q68rdyf4e" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cl33q68rdyf4e" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bagdfs7ny332d" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://7ifxdpk8y3lq" path="res://mob.tscn" id="2_1bvp3"]
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, 1, 0, 0, 0, 0, 479, -1, 0, 0, 0, 0, 475, 711, 0, 0, 0, 0, -5, 706, 0, 0, 0, 0, -2, 1)
+"points": PackedVector2Array(0, 0, 0, 0, -52, -21, 0, 0, 0, 0, 510, -6, 0, 0, 0, 0, 512, 720, 0, 0, 0, 0, -100, 730, 0, 0, 0, 0, 214, -66, 0, 0, 0, 0, -52, -21)
 }
-point_count = 5
+point_count = 6
 
-[node name="Main" type="Node" unique_id=1310641031]
-script = ExtResource("1_ig7tw")
+[node name="Main" type="Node" unique_id=1304282639]
+script = ExtResource("1_h2yge")
+mob_scene = ExtResource("2_1bvp3")
 
-[node name="MobTimer" type="Timer" parent="." unique_id=1010619319]
+[node name="Player" parent="." unique_id=1263666258 instance=ExtResource("1_ig7tw")]
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1501375658]
 wait_time = 0.5
 
-[node name="ScoreTimer" type="Timer" parent="." unique_id=1431254958]
+[node name="ScoreTimer" type="Timer" parent="." unique_id=995511669]
 
-[node name="StartTimer" type="Timer" parent="." unique_id=1413031799]
+[node name="StartTimer" type="Timer" parent="." unique_id=1166893436]
 wait_time = 2.0
 one_shot = true
 
-[node name="StartPosition" type="Marker2D" parent="." unique_id=543611660]
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1252425258]
 position = Vector2(240, 450)
 
-[node name="MobPath" type="Path2D" parent="." unique_id=603662328]
+[node name="MobPath" type="Path2D" parent="." unique_id=1999603573]
 curve = SubResource("Curve2D_0xm2m")
 
-[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=795755938]
-position = Vector2(-2, 1)
-rotation = -0.0041579804
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1709485688]
+position = Vector2(-52, -21)
+rotation = 0.026684055
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
